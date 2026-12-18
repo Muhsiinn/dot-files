@@ -18,8 +18,3 @@ On an Arch based system with GNU Stow installed, clone this repository and run f
 stow hypr waybar rofi nvim yazi swayosd mpv fastfetch wezterm tmux Xresources
 ```
 
-Review package-specific paths and hardware names before enabling the desktop packages. The Hyprland and Waybar setup expects a Wayland session and supporting programs such as Hyprland, Waybar, Rofi, Quickshell, NetworkManager or iwd, PipeWire, and the scripts' command line dependencies. Not every optional panel/configuration referenced by the personal setup is included here.
-
-## Before publishing
-
-This repository intentionally omits browser profiles, credentials, application state, shell history, SSH/AWS data, and the global Git identity/config. The files are still tailored to one desktop and include custom artwork. Review the files and image rights before making the repository public.
