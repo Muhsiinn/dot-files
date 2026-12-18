@@ -1,0 +1,22 @@
+configuration {
+    /* Keep this list short and obvious. Every mode has a matching keybind
+     * (see Super+Shift+/) and a desktop entry where it makes sense. */
+    modes: "launch:~/.config/rofi/scripts/launch.py,window,run,web:~/.config/rofi/scripts/web-search.sh,calc:~/.config/rofi/scripts/calc.py";
+    show-icons: true;
+    matching-negate-char: "!";
+    font: "Iosevka Nerd Font 13";
+    terminal: "wezterm";
+    /* Apps are spawned with a plain g_spawn by rofi, so they stay in rofi's
+     * process group and can be reaped when rofi quits. Detach them into
+     * their own session so every launch (run/accepted commands) survives. */
+    run-command: "bash -c 'exec setsid {cmd}'";
+    run-shell-command: "bash -c 'exec setsid {terminal} -e {cmd}'";
+
+    launch { display-name: "Apps"; }
+    window { display-name: "Windows"; }
+    run    { display-name: "Run command"; }
+    web    { display-name: "Web search"; }
+    calc   { display-name: "Calculator"; }
+}
+
+@theme "anya-forger.rasi"

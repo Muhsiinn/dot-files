@@ -1,0 +1,56 @@
+/* Anya crimson OSD: dark glass, rose progress, no hard black edges. */
+window#osd {
+  border-radius: 14px;
+  border: 1px solid rgba(210, 112, 132, 0.35);
+  background: rgba(19, 8, 13, 0.94);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+
+window#osd #container {
+  margin: 12px 18px;
+  min-width: 280px;
+}
+
+window#osd image,
+window#osd label {
+  color: #f2e9ec;
+  font-family: "JetBrainsMono Nerd Font", sans-serif;
+  font-size: 14px;
+}
+
+window#osd progressbar:disabled,
+window#osd image:disabled {
+  opacity: 0.5;
+}
+
+window#osd progressbar,
+window#osd segmentedprogress {
+  min-height: 7px;
+  border-radius: 999px;
+  background: transparent;
+  border: none;
+}
+
+window#osd trough,
+window#osd segment {
+  min-height: inherit;
+  border-radius: inherit;
+  border: none;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+window#osd progress,
+window#osd segment.active {
+  min-height: inherit;
+  border-radius: inherit;
+  border: none;
+  background: #df7188;
+}
+
+window#osd segment {
+  margin-left: 8px;
+}
+
+window#osd segment:first-child {
+  margin-left: 0;
+}

@@ -1,0 +1,124 @@
+* {
+    background: #030906;
+    surface: #09160e;
+    surface-alt: #102319;
+    foreground: #f2f4f2;
+    muted: #84a890;
+    accent: #36d878;
+    accent-deep: #176b3a;
+    border-color: #176b3a;
+    background-color: transparent;
+    normal-background: transparent;
+    normal-foreground: #f2f4f2;
+    alternate-normal-background: #102319;
+    alternate-normal-foreground: #f2f4f2;
+    selected-normal-background: #176b3a;
+    selected-normal-foreground: #f2f4f2;
+    active-background: #102319;
+    active-foreground: #36d878;
+    urgent-background: #176b3a;
+    urgent-foreground: #f2f4f2;
+    selected-active-background: #176b3a;
+    selected-active-foreground: #f2f4f2;
+    selected-urgent-background: #176b3a;
+    selected-urgent-foreground: #f2f4f2;
+    separatorcolor: var(border-color);
+    spacing: 4px;
+}
+
+window {
+    location: center;
+    anchor: center;
+    width: 38%;
+    padding: 16px;
+    border: 1px;
+    border-radius: 18px;
+    border-color: #176b3a;
+    background-color: #13080d;
+}
+
+mainbox {
+    spacing: 11px;
+    children: [ inputbar, message, listview ];
+}
+
+inputbar {
+    padding: 8px 11px;
+    border: 1px;
+    border-radius: 10px;
+    border-color: #176b3a;
+    background-color: var(surface);
+    children: [ prompt, entry ];
+}
+
+prompt {
+    padding: 2px 6px 2px 2px;
+    text-color: var(accent);
+}
+
+entry {
+    placeholder: "Search";
+    placeholder-color: var(muted);
+    text-color: var(foreground);
+}
+
+listview {
+    columns: 1;
+    lines: 8;
+    fixed-height: false;
+    spacing: 3px;
+    background-color: transparent;
+}
+
+element {
+    padding: 6px 8px;
+    border-radius: 8px;
+    background-color: transparent;
+}
+
+element selected.normal {
+    background-color: var(selected-normal-background);
+    text-color: var(selected-normal-foreground);
+}
+
+element alternate.normal {
+    background-color: var(alternate-normal-background);
+    text-color: var(alternate-normal-foreground);
+}
+
+element normal.active {
+    background-color: var(active-background);
+    text-color: var(active-foreground);
+}
+
+element normal.urgent {
+    background-color: var(urgent-background);
+    text-color: var(urgent-foreground);
+}
+
+element-icon {
+    size: 18px;
+    margin: 0 8px 0 2px;
+}
+
+element-text {
+    vertical-align: 0.5;
+    text-color: var(foreground);
+}
+
+message {
+    padding: 8px;
+    border-radius: 8px;
+    background-color: var(surface);
+}
+
+textbox {
+    text-color: var(foreground);
+}
+
+scrollbar {
+    handle-width: 4px;
+    border: 0;
+    handle-color: var(accent);
+    background-color: var(surface-alt);
+}

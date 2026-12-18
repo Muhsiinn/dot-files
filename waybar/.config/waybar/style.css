@@ -1,0 +1,166 @@
+@import url("rice-theme.css");
+
+* {
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+  font-family: "JetBrainsMono Nerd Font", sans-serif;
+  font-size: 13px;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+/* One transparent panel; modules sit directly on it without pill backplates. */
+window#waybar {
+  /* A continuous translucent rail keeps every theme readable over any wallpaper. */
+  background: alpha(@anya_background, 0.92);
+  color: @anya_foreground;
+}
+
+#workspaces,
+#custom-network,
+#bluetooth,
+#pulseaudio,
+#battery,
+#clock,
+#cpu,
+#memory,
+#custom-weather,
+#custom-quick-settings,
+#custom-brain,
+#custom-caffeine,
+#custom-display,
+#custom-calculator,
+#custom-tbtw,
+#tray {
+  background: transparent;
+  border: none;
+  margin: 0 3px;
+  padding: 0 3px;
+  transition: color 140ms ease-out, opacity 140ms ease-out;
+}
+
+#workspaces {
+  padding: 0 2px;
+}
+#workspaces button {
+  color: @anya_muted;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  min-width: 22px;
+  min-height: 27px;
+  margin: 0 1px;
+  padding: 0 3px;
+  font-weight: 500;
+  transition: color 160ms ease-out, border-color 160ms ease-out;
+}
+#workspaces button.empty { color: alpha(@anya_muted, 0.68); }
+#workspaces button.visible { color: @anya_foreground; }
+#workspaces button.active {
+  color: @anya_accent_light;
+  border-bottom-color: @anya_accent;
+  font-weight: 700;
+}
+#workspaces button.urgent { color: @anya_accent_light; }
+#workspaces button:hover { color: @anya_foreground; }
+
+#window {
+  background: transparent;
+  color: @anya_muted;
+  padding: 0 8px;
+}
+
+#custom-network { color: @anya_foreground; min-width: 20px; }
+#custom-network.wifi { color: @anya_green; }
+#custom-network.ethernet { color: @anya_blue; }
+#custom-network.disconnected,
+#pulseaudio.muted { color: @anya_muted; }
+#bluetooth,
+#pulseaudio,
+#battery { color: @anya_foreground; }
+#battery.warning,
+#cpu.medium,
+#memory.medium { color: @anya_yellow; }
+#battery.critical,
+#cpu.high,
+#memory.high { color: @anya_accent_light; }
+#cpu,
+#memory { color: @anya_foreground; }
+
+#clock {
+  color: @anya_accent_light;
+  font-size: 12px;
+  padding: 0 5px;
+}
+#custom-weather {
+  color: @anya_accent_light;
+  font-size: 16px;
+  min-width: 22px;
+  padding: 0 5px;
+}
+#custom-weather.unavailable,
+#custom-weather.stale,
+#custom-weather.fog { color: @anya_muted; }
+#custom-weather.clear { color: @anya_yellow; }
+#custom-weather.cloudy,
+#custom-weather.snow { color: @anya_foreground; }
+#custom-weather.rain,
+#custom-weather.cold { color: @anya_blue; }
+#custom-weather.storm { color: @anya_accent_light; }
+
+#custom-quick-settings,
+#custom-calculator { color: @anya_accent_light; padding: 0 5px; }
+#custom-brain { color: @anya_accent_light; font-size: 15px; padding: 0 5px; }
+#custom-brain.level-1 { color: @anya_brain_1; }
+#custom-brain.level-2 { color: @anya_brain_2; }
+#custom-brain.level-3 { color: @anya_brain_3; }
+#custom-brain.level-4 { color: @anya_brain_4; }
+#custom-brain.level-5 { color: @anya_brain_5; }
+#custom-brain.level-6 { color: @anya_brain_6; }
+#custom-brain.level-7 { color: @anya_brain_7; }
+#custom-brain.level-8 { color: @anya_brain_8; }
+#custom-caffeine { color: @anya_yellow; }
+#custom-caffeine.level-0 { color: @anya_muted; }
+#custom-display { color: @anya_foreground; font-size: 14px; padding: 0 5px; }
+#custom-display.mirror { color: @anya_accent_light; }
+#custom-anya-uptime { color: @anya_accent_light; padding: 0 4px; font-weight: 600; }
+#image.anya { background: transparent; border: none; padding: 0 2px; margin: 0; }
+#tray { padding: 0 4px; }
+
+#custom-tbtw { color: @anya_accent_light; font-weight: 600; padding: 0 5px; }
+#custom-tbtw.active { color: @anya_accent_light; }
+#custom-tbtw.paused { color: @anya_yellow; }
+#custom-tbtw.inactive { color: @anya_foreground; }
+#custom-tbtw.unavailable { color: @anya_muted; }
+
+#workspaces button:hover,
+#clock:hover,
+#battery:hover,
+#pulseaudio:hover,
+#custom-network:hover,
+#bluetooth:hover,
+#cpu:hover,
+#memory:hover,
+#custom-weather:hover,
+#custom-quick-settings:hover,
+#custom-brain:hover,
+#custom-caffeine:hover,
+#custom-anya-uptime:hover,
+#custom-display:hover,
+#custom-calculator:hover,
+#custom-tbtw:hover,
+#tray:hover { opacity: 0.82; }
+
+tooltip {
+  background: @anya_tooltip_background;
+  border: 1px solid @anya_accent_dark;
+  border-radius: 8px;
+  color: @anya_foreground;
+}
+tooltip label {
+  color: @anya_foreground;
+  font-family: "JetBrainsMono Nerd Font", sans-serif;
+  font-size: 12px;
+  padding: 5px 8px;
+}

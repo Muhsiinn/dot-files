@@ -1,0 +1,8 @@
+! DPI hint for X11/XWayland apps (Dolphin, rofi, GTK, Qt under XWayland)
+! Physical screen: 1920x1080 on 340x190mm ≈ 128 DPI → hint at 120 for
+! comfortable reading without over-scaling.
+Xft.dpi:       120
+Xft.antialias: 1
+Xft.hinting:   1
+Xft.hintstyle: hintslight
+Xft.rgba:      rgb
