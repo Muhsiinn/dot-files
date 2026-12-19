@@ -94,7 +94,7 @@ Inside **WezTerm**, `Alt` mirrors `Super` (`Alt+H/J/K/L`, `Alt+Shift+H/J/K/L`, `
 - **Iosevka Nerd Font** (not on WinGet yet): install via Scoop (`scoop bucket add nerd-fonts; scoop install Iosevka-NF`). WezTerm automatically falls back to `JetBrainsMono Nerd Font` until then.
 - **Bare Windows key tap → Flow Launcher**: uncomment the `~LWin Up::` block in `%USERPROFILE%\.config\anya-rice\super-keys.ahk`.
 - **Flow Launcher theme**: open Flow Launcher → Settings → General → Theme → select **`AnyaRice`**.
-
+- bind alt space as Flawlancher binding
 ## Uninstall / Revert
 
 ```powershell

@@ -1,6 +1,6 @@
 # GlazeWM v3 configuration — ported from Hyprland (~/.config/hypr/hyprland.lua)
 # Place at: %USERPROFILE%\.glzr\glazewm\config.yaml
-# Super key: Left Windows key (lwin)
+# Super key: Left Windows key (alt)
 
 general:
   # Launch YASB (Waybar replacement) cleanly without duplicating an existing bar.
@@ -118,166 +118,166 @@ keybindings:
   # --- Applications (mirroring Hyprland Super bindings) ---
   # Super + Enter -> WezTerm
   - commands: ['shell-exec wezterm-gui']
-    bindings: ['lwin+enter']
+    bindings: ['alt+enter']
 
   # Super + Space -> Flow Launcher (rofi replacement)
-  - commands: ['shell-exec pwsh -NoProfile -WindowStyle Hidden -File "%USERPROFILE%\.config\anya-rice\scripts\launch-flow.ps1"']
-    bindings: ['lwin+space']
+  #- commands: ['shell-exec pwsh -NoProfile -WindowStyle Hidden -File "%USERPROFILE%\.config\anya-rice\scripts\launch-flow.ps1"']
+   # bindings: ['alt+space']
 
   # Super + B -> Firefox
   - commands: ['shell-exec firefox']
-    bindings: ['lwin+b']
+    bindings: ['alt+b']
 
   # Super + E -> WezTerm running Yazi file manager
   - commands: ['shell-exec wezterm-gui start -- yazi']
-    bindings: ['lwin+e']
+    bindings: ['alt+e']
 
   # Super + C -> Calculator (Python / interactive calc in WezTerm)
   - commands: ['shell-exec pwsh -NoProfile -WindowStyle Hidden -File "%USERPROFILE%\.config\anya-rice\scripts\calc-launcher.ps1"']
-    bindings: ['lwin+c']
+    bindings: ['alt+c']
 
   # Super + Shift + W -> Web search via Flow Launcher (focuses Flow Launcher)
   - commands: ['shell-exec pwsh -NoProfile -WindowStyle Hidden -File "%USERPROFILE%\.config\anya-rice\scripts\launch-flow.ps1"']
-    bindings: ['lwin+shift+w']
+    bindings: ['alt+shift+w']
 
   # --- Window controls ---
   # Super + Q -> Close focused window
   - commands: ['close']
-    bindings: ['lwin+q']
+    bindings: ['alt+q']
 
   # Super + T -> Toggle floating (centered)
   - commands: ['toggle-floating --centered']
-    bindings: ['lwin+t']
+    bindings: ['alt+t']
 
   # Super + F -> Fullscreen
   - commands: ['toggle-fullscreen']
-    bindings: ['lwin+f']
+    bindings: ['alt+f']
 
   # Super + M -> Power Menu (Lock, Log out, Suspend, Reboot, Shut down)
   - commands: ['shell-exec pwsh -NoProfile -WindowStyle Hidden -File "%USERPROFILE%\.config\anya-rice\scripts\power-menu.ps1"']
-    bindings: ['lwin+m']
+    bindings: ['alt+m']
 
   # --- Focus: Vim-style H/J/K/L ---
-  # Note: lwin+l requires DisableLockWorkstation=1 (configured by install.ps1).
+  # Note: alt+l requires DisableLockWorkstation=1 (configured by install.ps1).
   - commands: ['focus --direction left']
-    bindings: ['lwin+h']
+    bindings: ['alt+h']
   - commands: ['focus --direction down']
-    bindings: ['lwin+j']
+    bindings: ['alt+j']
   - commands: ['focus --direction up']
-    bindings: ['lwin+k']
+    bindings: ['alt+k']
   - commands: ['focus --direction right']
-    bindings: ['lwin+l']
+    bindings: ['alt+l']
 
   # --- Resize: Super + Ctrl + H/J/K/L (40px steps, matching Hyprland) ---
   - commands: ['resize --width -40px']
-    bindings: ['lwin+ctrl+h']
+    bindings: ['alt+ctrl+h']
   - commands: ['resize --height +40px']
-    bindings: ['lwin+ctrl+j']
+    bindings: ['alt+ctrl+j']
   - commands: ['resize --height -40px']
-    bindings: ['lwin+ctrl+k']
+    bindings: ['alt+ctrl+k']
   - commands: ['resize --width +40px']
-    bindings: ['lwin+ctrl+l']
+    bindings: ['alt+ctrl+l']
 
   # --- Move window: Super + Shift + H/J/K/L ---
   - commands: ['move --direction left']
-    bindings: ['lwin+shift+h']
+    bindings: ['alt+shift+h']
   - commands: ['move --direction down']
-    bindings: ['lwin+shift+j']
+    bindings: ['alt+shift+j']
   - commands: ['move --direction up']
-    bindings: ['lwin+shift+k']
+    bindings: ['alt+shift+k']
   - commands: ['move --direction right']
-    bindings: ['lwin+shift+l']
+    bindings: ['alt+shift+l']
 
   # --- Toggle tiling direction (like dwindle split orientation) ---
   - commands: ['toggle-tiling-direction']
-    bindings: ['lwin+alt+v']
+    bindings: ['alt+alt+v']
 
   # --- Workspaces 1–10 (Super + 1..0) ---
   - commands: ['focus --workspace 1']
-    bindings: ['lwin+1']
+    bindings: ['alt+1']
   - commands: ['focus --workspace 2']
-    bindings: ['lwin+2']
+    bindings: ['alt+2']
   - commands: ['focus --workspace 3']
-    bindings: ['lwin+3']
+    bindings: ['alt+3']
   - commands: ['focus --workspace 4']
-    bindings: ['lwin+4']
+    bindings: ['alt+4']
   - commands: ['focus --workspace 5']
-    bindings: ['lwin+5']
+    bindings: ['alt+5']
   - commands: ['focus --workspace 6']
-    bindings: ['lwin+6']
+    bindings: ['alt+6']
   - commands: ['focus --workspace 7']
-    bindings: ['lwin+7']
+    bindings: ['alt+7']
   - commands: ['focus --workspace 8']
-    bindings: ['lwin+8']
+    bindings: ['alt+8']
   - commands: ['focus --workspace 9']
-    bindings: ['lwin+9']
+    bindings: ['alt+9']
   - commands: ['focus --workspace 10']
-    bindings: ['lwin+0']
+    bindings: ['alt+0']
 
   # --- Move window to workspace 1–10 (Super + Shift + 1..0) ---
   - commands: ['move --workspace 1']
-    bindings: ['lwin+shift+1']
+    bindings: ['alt+shift+1']
   - commands: ['move --workspace 2']
-    bindings: ['lwin+shift+2']
+    bindings: ['alt+shift+2']
   - commands: ['move --workspace 3']
-    bindings: ['lwin+shift+3']
+    bindings: ['alt+shift+3']
   - commands: ['move --workspace 4']
-    bindings: ['lwin+shift+4']
+    bindings: ['alt+shift+4']
   - commands: ['move --workspace 5']
-    bindings: ['lwin+shift+5']
+    bindings: ['alt+shift+5']
   - commands: ['move --workspace 6']
-    bindings: ['lwin+shift+6']
+    bindings: ['alt+shift+6']
   - commands: ['move --workspace 7']
-    bindings: ['lwin+shift+7']
+    bindings: ['alt+shift+7']
   - commands: ['move --workspace 8']
-    bindings: ['lwin+shift+8']
+    bindings: ['alt+shift+8']
   - commands: ['move --workspace 9']
-    bindings: ['lwin+shift+9']
+    bindings: ['alt+shift+9']
   - commands: ['move --workspace 10']
-    bindings: ['lwin+shift+0']
+    bindings: ['alt+shift+0']
 
   # --- System helpers (matching Hyprland) ---
   # Super + Alt + L -> Lock screen (works even when Win+L is reassigned)
   - commands: ['shell-exec pwsh -NoProfile -WindowStyle Hidden -File "%USERPROFILE%\.config\anya-rice\scripts\lock.ps1"']
-    bindings: ['lwin+alt+l']
+    bindings: ['alt+alt+l']
 
   # Super + Alt + N -> Night Light toggle
   - commands: ['shell-exec pwsh -NoProfile -WindowStyle Hidden -File "%USERPROFILE%\.config\anya-rice\scripts\night-light.ps1" toggle']
-    bindings: ['lwin+alt+n']
+    bindings: ['alt+alt+n']
 
   # Super + Alt + W -> Rice theme switcher (all 5 palettes)
   - commands: ['shell-exec pwsh -NoProfile -WindowStyle Hidden -File "%USERPROFILE%\.config\anya-rice\scripts\rice-theme.ps1" select']
-    bindings: ['lwin+alt+w']
+    bindings: ['alt+alt+w']
 
   # Super + Alt + Shift + W -> Wallpaper picker
   - commands: ['shell-exec pwsh -NoProfile -WindowStyle Hidden -File "%USERPROFILE%\.config\anya-rice\scripts\wallpaper-select.ps1"']
-    bindings: ['lwin+alt+shift+w']
+    bindings: ['alt+alt+shift+w']
 
   # Super + Alt + B -> Toggle Windows 11 generic taskbar (auto-hide / show)
   - commands: ['shell-exec pwsh -NoProfile -WindowStyle Hidden -File "%USERPROFILE%\.config\anya-rice\scripts\toggle-taskbar.ps1" -Toggle']
-    bindings: ['lwin+alt+b']
+    bindings: ['alt+alt+b']
 
   # Super + Shift + / -> Keybindings cheat sheet
-  - commands: ['shell-exec pwsh -NoProfile -WindowStyle Hidden -File "%USERPROFILE%\.config\anya-rice\scripts\show-keybindings.ps1"']
-    bindings: ['lwin+shift+/']
+  #- commands: ['shell-exec pwsh -NoProfile -WindowStyle Hidden -File "%USERPROFILE%\.config\anya-rice\scripts\show-keybindings.ps1"']
+    #bindings: ['alt+shift+']
 
   # Screenshots (saves to ~/Pictures/Screenshots + copies to clipboard)
   - commands: ['shell-exec pwsh -NoProfile -WindowStyle Hidden -File "%USERPROFILE%\.config\anya-rice\scripts\screenshot.ps1" region']
-    bindings: ['lwin+shift+s']
+    bindings: ['alt+shift+s']
   - commands: ['shell-exec pwsh -NoProfile -WindowStyle Hidden -File "%USERPROFILE%\.config\anya-rice\scripts\screenshot.ps1" full']
     bindings: ['print_screen']
   - commands: ['shell-exec pwsh -NoProfile -WindowStyle Hidden -File "%USERPROFILE%\.config\anya-rice\scripts\screenshot.ps1" window']
-    bindings: ['lwin+print_screen']
+    bindings: ['alt+print_screen']
 
   # --- GlazeWM control ---
   - commands: ['wm-reload-config']
-    bindings: ['lwin+ctrl+shift+r']
+    bindings: ['alt+ctrl+shift+r']
   - commands: ['wm-exit']
-    bindings: ['lwin+ctrl+shift+e']
+    bindings: ['alt+ctrl+shift+e']
   - commands: ['wm-toggle-pause']
-    bindings: ['lwin+shift+p']
+    bindings: ['alt+shift+p']
   - commands: ['wm-redraw']
-    bindings: ['lwin+alt+shift+d']
+    bindings: ['alt+alt+shift+d']
 
   # Note: Super + V is intentionally NOT bound here so Windows 11 native
   # Clipboard History (enabled by install.ps1) opens immediately.
