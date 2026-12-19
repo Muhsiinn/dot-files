@@ -1,0 +1,17 @@
+{
+  "id": "matrix-green",
+  "background": "#030906",
+  "surface": "#09160e",
+  "surfaceAlt": "#102319",
+  "foreground": "#f2f4f2",
+  "muted": "#84a890",
+  "accent": "#36d878",
+  "accentLight": "#9cffbd",
+  "accentDark": "#176b3a",
+  "yellow": "#9cffbd",
+  "green": "#70c987",
+  "blue": "#7cb69a",
+  "opaque": true,
+  "cursorTheme": "Bibata-Material-Lime",
+  "name": "Matrix Green"
+}

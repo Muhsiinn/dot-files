@@ -1,0 +1,268 @@
+# YASB configuration — ported from waybar/config.jsonc
+# Place at: %USERPROFILE%\.config\yasb\config.yaml
+
+watch_stylesheet: true
+watch_config: true
+debug: false
+
+bars:
+  primary-bar:
+    enabled: true
+    screens: ["*"]
+    class_name: "yasb-bar"
+    alignment:
+      position: "top"
+      center: false
+    blur_effect:
+      enabled: true
+      acrylic: false
+      dark_mode: true
+      round_corners: false
+      border_color: "None"
+    window_flags:
+      always_on_top: false
+      windows_app_bar: true
+    dimensions:
+      width: "100%"
+      height: 34
+    padding:
+      top: 0
+      left: 0
+      bottom: 0
+      right: 0
+    widgets:
+      left:
+        - "glazewm_workspaces"
+        - "active_window"
+      center:
+        - "theme_btn"
+        - "clock"
+      right:
+        - "memory"
+        - "cpu"
+        - "weather"
+        - "wifi"
+        - "bluetooth"
+        - "volume"
+        - "battery"
+        - "calc_btn"
+        - "settings_btn"
+        - "systray"
+        - "power_menu"
+
+widgets:
+  glazewm_workspaces:
+    type: "glazewm.workspaces.GlazewmWorkspacesWidget"
+    options:
+      offline_label: "WM"
+      hide_if_offline: false
+      hide_empty_workspaces: false
+      enable_scroll_switching: true
+      populated_label: "{name}"
+      empty_label: "{name}"
+      app_icons:
+        enabled_active: false
+        enabled_focused: false
+        enabled_populated: false
+        hide_floating: true
+
+  active_window:
+    type: "yasb.active_window.ActiveWindowWidget"
+    options:
+      label: "{win[title]}"
+      label_alt: "{win[process][name]}"
+      label_no_window: ""
+      label_icon: false
+      max_length: 40
+      max_length_ellipsis: "..."
+      monitor_exclusive: true
+
+  theme_btn:
+    type: "yasb.custom.CustomWidget"
+    options:
+      label: ""
+      label_alt: ""
+      tooltip: true
+      tooltip_label: "Switch rice theme (Super+Alt+W) · Right-click: Wallpaper"
+      class_name: "theme-btn"
+      exec_options:
+        run_once: true
+        run_cmd: "echo ok"
+        return_format: "string"
+        use_shell: true
+      callbacks:
+        on_left: "exec pwsh -NoProfile -WindowStyle Hidden -File \"%USERPROFILE%\\.config\\anya-rice\\scripts\\rice-theme.ps1\" select"
+        on_right: "exec pwsh -NoProfile -WindowStyle Hidden -File \"%USERPROFILE%\\.config\\anya-rice\\scripts\\wallpaper-select.ps1\""
+
+  clock:
+    type: "yasb.clock.ClockWidget"
+    options:
+      label: " {%H:%M}"
+      label_alt: " {%a, %b %d · %H:%M}"
+      update_interval: 1000
+      calendar:
+        blur: true
+        round_corners: true
+        alignment: "center"
+        direction: "down"
+      callbacks:
+        on_left: "toggle_calendar"
+        on_right: "toggle_label"
+
+  memory:
+    type: "yasb.memory.MemoryWidget"
+    options:
+      label: ""
+      label_alt: " {virtual_mem_percent}%"
+      update_interval: 5000
+      callbacks:
+        on_left: "toggle_label"
+        on_right: "exec taskmgr"
+
+  cpu:
+    type: "yasb.cpu.CpuWidget"
+    options:
+      label: ""
+      label_alt: " {info[percent][total]}%"
+      update_interval: 5000
+      callbacks:
+        on_left: "toggle_label"
+        on_right: "exec taskmgr"
+
+  weather:
+    type: "yasb.custom.CustomWidget"
+    options:
+      label: "{data[text]}"
+      label_alt: "{data[text]}"
+      tooltip: true
+      tooltip_label: "{data[tooltip]}"
+      class_name: "weather-custom"
+      exec_options:
+        run_cmd: "python \"%USERPROFILE%\\.config\\anya-rice\\scripts\\weather-wrapper.py\""
+        run_interval: 600000
+        return_format: "json"
+        hide_empty: true
+        use_shell: true
+        encoding: "utf-8"
+      callbacks:
+        on_left: "do_nothing"
+
+  wifi:
+    type: "yasb.wifi.WifiWidget"
+    options:
+      label: "{wifi_icon}"
+      label_alt: "{wifi_icon} {wifi_name}"
+      update_interval: 5000
+      callbacks:
+        on_left: "toggle_label"
+        on_right: "exec cmd.exe /c start ms-settings:network-wifi"
+
+  bluetooth:
+    type: "yasb.bluetooth.BluetoothWidget"
+    options:
+      label: ""
+      label_alt: " {device_name}"
+      label_no_device: ""
+      callbacks:
+        on_left: "toggle_label"
+        on_right: "exec cmd.exe /c start ms-settings:bluetooth"
+
+  volume:
+    type: "yasb.volume.VolumeWidget"
+    options:
+      label: "{icon}"
+      label_alt: "{icon} {level}"
+      tooltip: true
+      volume_icons:
+        - ""
+        - ""
+        - ""
+        - ""
+        - ""
+      callbacks:
+        on_left: "toggle_mute"
+        on_right: "exec cmd.exe /c start ms-settings:sound"
+
+  battery:
+    type: "yasb.battery.BatteryWidget"
+    options:
+      label: "{icon}"
+      label_alt: "{icon} {percent}% · {time_remaining}"
+      update_interval: 10000
+      charging_options:
+        icon_format: ""
+        blink_charging_icon: false
+      status_icons:
+        icon_charging: ""
+        icon_critical: ""
+        icon_low: ""
+        icon_medium: ""
+        icon_high: ""
+        icon_full: ""
+      callbacks:
+        on_left: "toggle_label"
+        on_right: "exec cmd.exe /c start ms-settings:powersleep"
+
+  calc_btn:
+    type: "yasb.custom.CustomWidget"
+    options:
+      label: ""
+      label_alt: ""
+      tooltip: true
+      tooltip_label: "Calculator (Super+C)"
+      class_name: "calc-btn"
+      exec_options:
+        run_once: true
+        run_cmd: "echo ok"
+        return_format: "string"
+        use_shell: true
+      callbacks:
+        on_left: "exec pwsh -NoProfile -WindowStyle Hidden -File \"%USERPROFILE%\\.config\\anya-rice\\scripts\\calc-launcher.ps1\""
+
+  settings_btn:
+    type: "yasb.custom.CustomWidget"
+    options:
+      label: ""
+      label_alt: ""
+      tooltip: true
+      tooltip_label: "Windows Settings · Right-click: Keybindings"
+      class_name: "settings-btn"
+      exec_options:
+        run_once: true
+        run_cmd: "echo ok"
+        return_format: "string"
+        use_shell: true
+      callbacks:
+        on_left: "exec cmd.exe /c start ms-settings:"
+        on_right: "exec pwsh -NoProfile -WindowStyle Hidden -File \"%USERPROFILE%\\.config\\anya-rice\\scripts\\show-keybindings.ps1\""
+
+  systray:
+    type: "yasb.systray.SystrayWidget"
+    options:
+      class_name: "systray"
+      label_collapsed: ""
+      label_expanded: ""
+      label_position: "left"
+      icon_size: 15
+      pin_click_modifier: "alt"
+      show_unpinned: true
+      show_unpinned_button: true
+      show_battery: false
+      show_volume: false
+      show_network: false
+
+  power_menu:
+    type: "yasb.custom.CustomWidget"
+    options:
+      label: "⏻"
+      label_alt: "⏻"
+      tooltip: true
+      tooltip_label: "Power Menu (Super+M)"
+      class_name: "power-menu-widget"
+      exec_options:
+        run_once: true
+        run_cmd: "echo ok"
+        return_format: "string"
+        use_shell: true
+      callbacks:
+        on_left: "exec pwsh -NoProfile -WindowStyle Hidden -File \"%USERPROFILE%\\.config\\anya-rice\\scripts\\power-menu.ps1\""

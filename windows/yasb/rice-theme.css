@@ -1,0 +1,16 @@
+:root {
+  --anya-background: #030906;
+  --anya-bar-bg: rgba(3, 9, 6, 0.92);
+  --anya-surface: #09160e;
+  --anya-surface-alt: #102319;
+  --anya-hover-bg: #102319;
+  --anya-foreground: #f2f4f2;
+  --anya-muted: #84a890;
+  --anya-muted-dim: rgba(132, 168, 144, 0.65);
+  --anya-accent: #36d878;
+  --anya-accent-light: #9cffbd;
+  --anya-accent-dark: #176b3a;
+  --anya-yellow: #9cffbd;
+  --anya-green: #70c987;
+  --anya-blue: #7cb69a;
+}

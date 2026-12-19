@@ -1,0 +1,22 @@
+# Yazi configuration for Windows 11 — ported from yazi/.config/yazi/yazi.toml
+[opener]
+read = [
+    { run = 'glow -p "%1"', block = true, desc = "Read with Glow" },
+]
+edit = [
+    { run = 'nvim "%1"', block = true, desc = "Neovim" },
+]
+open = [
+    { run = 'cmd /c start "" "%1"', desc = "Open with default application", orphan = true },
+]
+
+[open]
+prepend_rules = [
+    { url = "*.{md,markdown}", use = ["read", "edit", "open"] },
+    { mime = "text/*", use = "edit" },
+    { url = "*.{py,pyx,pxd,pxi,c,h,cpp,hpp,cc,f,f90,f95,f03,for,rs,go,js,ts,jsx,tsx,json,jsonc,toml,yaml,yml,xml,ini,cfg,conf,sh,bash,zsh,ps1,lua,sql,txt,tex,bib,rst,html,css,scss,java,kt,rb,php,ipynb,gitignore,env}", use = "edit" },
+    { mime = "image/*", use = "open" },
+]
+
+[mgr]
+show_hidden = true

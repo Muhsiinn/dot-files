@@ -1,0 +1,172 @@
+@import "rice-theme.css";
+
+/* YASB stylesheet — ported from waybar/style.css */
+/* One continuous translucent top rail; modules sit directly on it. */
+
+* {
+  font-size: 13px;
+  font-family: "JetBrainsMono Nerd Font", "Iosevka Nerd Font", "Cascadia Mono", sans-serif;
+  color: var(--anya-foreground);
+}
+
+.yasb-bar {
+  background-color: var(--anya-bar-bg);
+  border-bottom: 1px solid var(--anya-accent-dark);
+  padding: 0 6px;
+}
+
+.widget {
+  padding: 0 4px;
+  margin: 0 2px;
+  background-color: transparent;
+}
+
+.widget .label {
+  padding: 0 3px;
+  color: var(--anya-foreground);
+}
+
+.widget .label:hover {
+  color: var(--anya-accent-light);
+}
+
+/* --- Workspaces (left) --- */
+.glazewm-workspaces {
+  padding: 0 2px;
+  margin: 0 4px 0 0;
+}
+
+.glazewm-workspaces .ws-btn {
+  background-color: transparent;
+  color: var(--anya-muted);
+  border: none;
+  border-bottom: 2px solid transparent;
+  min-width: 22px;
+  min-height: 26px;
+  margin: 0 1px;
+  padding: 0 4px;
+  font-weight: 500;
+}
+
+.glazewm-workspaces .ws-btn.empty {
+  color: var(--anya-muted-dim);
+}
+
+.glazewm-workspaces .ws-btn.populated {
+  color: var(--anya-foreground);
+}
+
+.glazewm-workspaces .ws-btn.active_empty,
+.glazewm-workspaces .ws-btn.active_populated {
+  color: var(--anya-foreground);
+  border-bottom: 2px solid var(--anya-accent-dark);
+}
+
+.glazewm-workspaces .ws-btn.focused_empty,
+.glazewm-workspaces .ws-btn.focused_populated {
+  color: var(--anya-accent-light);
+  border-bottom: 2px solid var(--anya-accent);
+  font-weight: 700;
+}
+
+.glazewm-workspaces .ws-btn:hover {
+  color: var(--anya-foreground);
+}
+
+/* --- Active window title (left) --- */
+.active-window-widget .label {
+  color: var(--anya-muted);
+  padding: 0 8px;
+}
+
+/* --- Center --- */
+.clock-widget .label {
+  color: var(--anya-accent-light);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 0 6px;
+}
+
+.theme-btn .label {
+  color: var(--anya-accent);
+  font-size: 14px;
+  padding: 0 5px;
+}
+
+/* --- Right system modules --- */
+.memory-widget .label,
+.cpu-widget .label,
+.battery-widget .label,
+.volume-widget .label,
+.bluetooth-widget .label {
+  color: var(--anya-foreground);
+}
+
+.wifi-widget .label {
+  color: var(--anya-green);
+}
+
+.weather-custom .label {
+  color: var(--anya-accent-light);
+  font-size: 13px;
+  padding: 0 5px;
+}
+
+.calc-btn .label,
+.settings-btn .label {
+  color: var(--anya-accent-light);
+  padding: 0 5px;
+}
+
+.power-menu-widget .label {
+  color: var(--anya-accent);
+  padding: 0 5px;
+}
+
+.systray {
+  background: transparent;
+  padding: 0 4px;
+}
+
+.systray .button {
+  padding: 0 3px;
+  border-radius: 4px;
+}
+
+.systray .button:hover {
+  background-color: var(--anya-hover-bg);
+}
+
+/* --- Calendar / Popup / Tooltip styling --- */
+.calendar {
+  background-color: var(--anya-surface);
+  border: 1px solid var(--anya-accent-dark);
+  border-radius: 8px;
+}
+
+.calendar .calendar-table,
+.calendar .calendar-table::item {
+  background-color: var(--anya-surface);
+  color: var(--anya-foreground);
+  font-family: "JetBrainsMono Nerd Font", sans-serif;
+}
+
+.calendar .calendar-table::item:selected {
+  color: var(--anya-background);
+  background-color: var(--anya-accent);
+  border-radius: 4px;
+}
+
+.uptime {
+  color: var(--anya-muted);
+}
+
+QToolTip {
+  background-color: var(--anya-surface);
+  color: var(--anya-foreground);
+  border: 1px solid var(--anya-accent-dark);
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-family: "JetBrainsMono Nerd Font", sans-serif;
+  font-size: 12px;
+}
